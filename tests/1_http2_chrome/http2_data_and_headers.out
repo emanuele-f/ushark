@@ -1,4 +1,4 @@
-[HTTP2.REQ conv:0 stream:1]
+[HTTP2.REQ conv:1 stream:1]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/170404734-2dd436e6-5ae4-42c8-a4f1-9480694babde.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -16,7 +16,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.REQ conv:0 stream:3]
+[HTTP2.REQ conv:1 stream:3]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/125810270-32698cc8-d7c5-48c0-b19e-c48b01c03c35.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -34,7 +34,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.REQ conv:0 stream:5]
+[HTTP2.REQ conv:1 stream:5]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/141105696-03fca5ea-3314-4466-a873-31c7045e5c61.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -52,7 +52,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:1]
+[HTTP2.RES conv:1 stream:1]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -78,7 +78,7 @@ vary: gd-facet-webview
 
 52494646304f0000..818a94d2d0ba8000
 
-[HTTP2.RES conv:0 stream:3]
+[HTTP2.RES conv:1 stream:3]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -104,7 +104,7 @@ vary: gd-facet-webview
 
 52494646ec830000..70b6e7670b200000
 
-[HTTP2.REQ conv:0 stream:7]
+[HTTP2.REQ conv:1 stream:7]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-firenze/2025/11/26/140245999-615d1935-f42f-4f18-b389-29e64c8e37ff.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -122,7 +122,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.REQ conv:0 stream:9]
+[HTTP2.REQ conv:1 stream:9]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/191910813-7666ca83-39b4-4488-aa7e-c362b839a1cd.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -140,7 +140,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:5]
+[HTTP2.RES conv:1 stream:5]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -166,7 +166,7 @@ vary: gd-facet-webview
 
 52494646c22b0000..58111b9b0b820000
 
-[HTTP2.REQ conv:0 stream:11]
+[HTTP2.REQ conv:1 stream:11]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-milano/2025/11/26/164451689-3dae8c5a-74b0-4fed-9f6d-b75a6b1d4518.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -184,7 +184,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:9]
+[HTTP2.RES conv:1 stream:9]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -210,7 +210,7 @@ vary: gd-facet-webview
 
 52494646eab80000..da3f1f82802f8000
 
-[HTTP2.REQ conv:0 stream:13]
+[HTTP2.REQ conv:1 stream:13]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/090420143-7e89be65-db45-422b-87dd-2bd81f828e41.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -228,7 +228,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:11]
+[HTTP2.RES conv:1 stream:11]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -254,7 +254,7 @@ vary: gd-facet-webview
 
 5249464604450000..24a36e3540000000
 
-[HTTP2.REQ conv:0 stream:15]
+[HTTP2.REQ conv:1 stream:15]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/154743488-8fbea6bf-637d-4c8e-94eb-7f8b60caa6ac.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -272,7 +272,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:7]
+[HTTP2.RES conv:1 stream:7]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -298,7 +298,7 @@ vary: gd-facet-webview
 
 5249464632270000..d3ee1b6d23509000
 
-[HTTP2.REQ conv:0 stream:17]
+[HTTP2.REQ conv:1 stream:17]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/21/145519310-118e7457-6075-4e50-ae8f-8f961313a155.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -316,7 +316,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:15]
+[HTTP2.RES conv:1 stream:15]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -342,7 +342,7 @@ vary: gd-facet-webview
 
 5249464672510000..5369274ed81c0000
 
-[HTTP2.REQ conv:0 stream:19]
+[HTTP2.REQ conv:1 stream:19]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/23/025217570-87a5f242-6c13-464b-b3f4-1b94ab2bf347.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -360,7 +360,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:13]
+[HTTP2.RES conv:1 stream:13]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -386,7 +386,7 @@ vary: gd-facet-webview
 
 524946464cce0000..31bfbd58fa040000
 
-[HTTP2.REQ conv:0 stream:21]
+[HTTP2.REQ conv:1 stream:21]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/014542729-5afa0229-0522-42e8-879b-a99b404fb2d7.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -404,7 +404,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:19]
+[HTTP2.RES conv:1 stream:19]
 -----------------------
 HTTP/2.0 200
 etag: "899934ce017ad0d00d518b459cadddf2ad280d8b"
@@ -430,7 +430,7 @@ vary: gd-facet-webview
 
 5249464604420000..f798000000000000
 
-[HTTP2.REQ conv:0 stream:23]
+[HTTP2.REQ conv:1 stream:23]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/25/224505094-b74e9431-73c4-456e-b90b-90452ba8ef66.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -448,7 +448,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:17]
+[HTTP2.RES conv:1 stream:17]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -474,7 +474,7 @@ vary: gd-facet-webview
 
 524946465e2c0000..b0542f0b38000000
 
-[HTTP2.REQ conv:0 stream:25]
+[HTTP2.REQ conv:1 stream:25]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/142144073-9105c8d3-a5e0-4883-a9a0-37be7731d348.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -492,7 +492,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:23]
+[HTTP2.RES conv:1 stream:23]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -518,7 +518,7 @@ vary: gd-facet-webview
 
 5249464606780000..0000000000000000
 
-[HTTP2.REQ conv:0 stream:27]
+[HTTP2.REQ conv:1 stream:27]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/130705376-441ab2d8-f293-4ece-845f-6da6315c1289.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -536,7 +536,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:25]
+[HTTP2.RES conv:1 stream:25]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -562,7 +562,7 @@ vary: gd-facet-webview
 
 52494646ce2f0000..cdecb91bea300000
 
-[HTTP2.REQ conv:0 stream:29]
+[HTTP2.REQ conv:1 stream:29]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/110130092-3bcff28e-f3e4-4e69-a45d-706c5666f533.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -580,7 +580,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:27]
+[HTTP2.RES conv:1 stream:27]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -606,7 +606,7 @@ vary: gd-facet-webview
 
 5249464686280000..a01424b7015e0000
 
-[HTTP2.REQ conv:0 stream:31]
+[HTTP2.REQ conv:1 stream:31]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/092640556-aab30f0b-fa17-4ef4-8457-75893140deca.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -624,7 +624,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:21]
+[HTTP2.RES conv:1 stream:21]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -650,7 +650,7 @@ vary: gd-facet-webview
 
 52494646103f0000..530e0800714e0000
 
-[HTTP2.REQ conv:0 stream:33]
+[HTTP2.REQ conv:1 stream:33]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/120907032-a09c4cac-e541-497d-bc8f-886c94220a45.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -668,7 +668,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:29]
+[HTTP2.RES conv:1 stream:29]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -694,7 +694,7 @@ vary: gd-facet-webview
 
 524946467a2b0000..cae2052527500000
 
-[HTTP2.REQ conv:0 stream:35]
+[HTTP2.REQ conv:1 stream:35]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/175945307-69a623a3-c3b2-4800-9fbe-baba9991f225.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -712,7 +712,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:31]
+[HTTP2.RES conv:1 stream:31]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -738,7 +738,7 @@ vary: gd-facet-webview
 
 52494646ba290000..73af75fded72a000
 
-[HTTP2.REQ conv:0 stream:37]
+[HTTP2.REQ conv:1 stream:37]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/175920328-739935d2-2aa8-45d1-bd67-167434441323.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -756,7 +756,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:33]
+[HTTP2.RES conv:1 stream:33]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -782,7 +782,7 @@ vary: gd-facet-webview
 
 5249464644780000..be124f9db3370000
 
-[HTTP2.REQ conv:0 stream:39]
+[HTTP2.REQ conv:1 stream:39]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/194530909-1510732d-4515-4b5e-99e4-695d3e7d673a.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -800,7 +800,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:35]
+[HTTP2.RES conv:1 stream:35]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -826,7 +826,7 @@ vary: gd-facet-webview
 
 52494646b23c0000..947c5e3e6c000000
 
-[HTTP2.REQ conv:0 stream:41]
+[HTTP2.REQ conv:1 stream:41]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/180033627-859e6067-3baf-49f8-8d4d-f0ccb3f99aa3.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -844,7 +844,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:37]
+[HTTP2.RES conv:1 stream:37]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -870,7 +870,7 @@ vary: gd-facet-webview
 
 524946464c280000..9c8dfb522a000000
 
-[HTTP2.REQ conv:0 stream:43]
+[HTTP2.REQ conv:1 stream:43]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-bari/2025/11/26/120354731-d67b2e67-4205-4e66-aaa2-1f3b3274bc41.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -888,7 +888,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:39]
+[HTTP2.RES conv:1 stream:39]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -914,7 +914,7 @@ vary: gd-facet-webview
 
 524946460e440000..40afd4e595280000
 
-[HTTP2.REQ conv:0 stream:45]
+[HTTP2.REQ conv:1 stream:45]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/095453588-881be469-8096-4e47-a7c6-edd554ab70d2.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -932,7 +932,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:41]
+[HTTP2.RES conv:1 stream:41]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -958,7 +958,7 @@ vary: gd-facet-webview
 
 5249464614460000..547e800000000000
 
-[HTTP2.REQ conv:0 stream:47]
+[HTTP2.REQ conv:1 stream:47]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-roma/2025/11/26/182530409-4513e5f3-6584-4b5a-b3d3-a13959bdf037.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -976,7 +976,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:43]
+[HTTP2.RES conv:1 stream:43]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -1002,7 +1002,7 @@ vary: gd-facet-webview
 
 524946467a230000..2c314fe280000000
 
-[HTTP2.REQ conv:0 stream:49]
+[HTTP2.REQ conv:1 stream:49]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/113252272-9f23bc74-e08e-4319-b76b-6d4216109d64.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -1020,7 +1020,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:45]
+[HTTP2.RES conv:1 stream:45]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -1046,7 +1046,7 @@ vary: gd-facet-webview
 
 52494646d6660000..3084534f57bc4000
 
-[HTTP2.REQ conv:0 stream:51]
+[HTTP2.REQ conv:1 stream:51]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-milano/2025/11/26/202156067-fb6dacbb-a9db-4807-9307-6515972c2159.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -1064,7 +1064,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:47]
+[HTTP2.RES conv:1 stream:47]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -1090,7 +1090,7 @@ vary: gd-facet-webview
 
 5249464620480000..22a9d3d8843a0000
 
-[HTTP2.REQ conv:0 stream:53]
+[HTTP2.REQ conv:1 stream:53]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/122801579-d5760a92-3bad-450c-8cb4-c2c7c9a61a89.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -1108,7 +1108,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:49]
+[HTTP2.RES conv:1 stream:49]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -1134,7 +1134,7 @@ vary: gd-facet-webview
 
 52494646e0230000..8d42811010000000
 
-[HTTP2.REQ conv:0 stream:55]
+[HTTP2.REQ conv:1 stream:55]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-roma/2025/11/26/084417285-e4b61fb0-93dc-49b9-81d2-27d001c49ac7.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -1152,7 +1152,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:51]
+[HTTP2.RES conv:1 stream:51]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -1178,7 +1178,7 @@ vary: gd-facet-webview
 
 52494646bc4c0000..28cbf400da000000
 
-[HTTP2.REQ conv:0 stream:57]
+[HTTP2.REQ conv:1 stream:57]
 -----------------------
 GET https://www.repstatic.it/content/nazionale/img/2025/11/26/144917884-1198c38d-aa2c-4cf6-998c-ddc8bba73c89.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -1196,7 +1196,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:0 stream:53]
+[HTTP2.RES conv:1 stream:53]
 -----------------------
 HTTP/2.0 200
 content-type: image/webp
@@ -1222,7 +1222,7 @@ vary: gd-facet-webview
 
 52494646ca180000..8b7306c6d8000000
 
-[HTTP2.REQ conv:0 stream:59]
+[HTTP2.REQ conv:1 stream:59]
 -----------------------
 GET https://www.repstatic.it/content/localirep/img/rep-milano/2025/11/26/173758489-bdea8eb3-a326-41d8-8f0f-1c6976e82e51.jpg?webp HTTP/2.0
 sec-ch-ua-platform: "Android"

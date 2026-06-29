@@ -44,10 +44,10 @@ typedef struct {
     char *headers_buf;
     size_t headers_buflen;
 
-    guint8* body_buf;             // managed - allocated memory
+    uint8_t* body_buf;            // managed - allocated memory
     size_t body_buflen;
 
-    guint8* data_buf;             // managed - allocated memory
+    uint8_t* data_buf;            // managed - allocated memory
     size_t data_buflen;
 
     bool end_stream;
@@ -74,21 +74,21 @@ typedef struct {
 } http2_hdr_info;
 
 typedef struct {
-    guint32 stream_id;
-    guint32 frame_type;
+    uint32_t stream_id;
+    uint32_t frame_type;
 } http2_stream_info_t;
 
 typedef struct {
-    guint32 conv_index;
-    guint32 stream_id;
+    uint32_t conv_index;
+    uint32_t stream_id;
 } http2_reassembly_key_t;
 
-static guint http2_reassembly_key_hash(gconstpointer v) {
+static unsigned int http2_reassembly_key_hash(const void *v) {
     const http2_reassembly_key_t *key = (const http2_reassembly_key_t*)v;
     return key->conv_index ^ key->stream_id;
 }
 
-static gboolean http2_reassembly_key_equal(gconstpointer v1, gconstpointer v2) {
+static int http2_reassembly_key_equal(const void *v1, const void *v2) {
     const http2_reassembly_key_t *key1 = (const http2_reassembly_key_t*)v1;
     const http2_reassembly_key_t *key2 = (const http2_reassembly_key_t*)v2;
     return key1->conv_index == key2->conv_index && key1->stream_id == key2->stream_id;
@@ -149,9 +149,9 @@ extract_http2_stream_info(proto_node *pn, gpointer data)
     const char *node_key = pn->finfo->hfinfo->abbrev;
 
     if (strcmp(node_key, "http2.streamid") == 0) {
-        info->stream_id = fvalue_get_uinteger(&pn->finfo->value);
+        info->stream_id = fvalue_get_uinteger(pn->finfo->value);
     } else if (strcmp(node_key, "http2.type") == 0) {
-        info->frame_type = fvalue_get_uinteger(&pn->finfo->value);
+        info->frame_type = fvalue_get_uinteger(pn->finfo->value);
     }
 }
 
@@ -251,8 +251,8 @@ static void process_http2_header(proto_node *pn, http2_reassembly_t *res, const 
     field_info *name_finfo = hinfo.header_name->finfo;
     field_info *val_finfo = hinfo.header_value->finfo;
 
-    const guint8 *name_ptr = tvb_get_ptr(name_finfo->ds_tvb, name_finfo->start, name_finfo->length);
-    const guint8 *val_ptr = tvb_get_ptr(val_finfo->ds_tvb, val_finfo->start, val_finfo->length);
+    const uint8_t *name_ptr = tvb_get_ptr(name_finfo->ds_tvb, name_finfo->start, name_finfo->length);
+    const uint8_t *val_ptr = tvb_get_ptr(val_finfo->ds_tvb, val_finfo->start, val_finfo->length);
 
     if (!name_ptr || !val_ptr || !*name_ptr)
         return;
@@ -292,7 +292,7 @@ static void process_http2_header(proto_node *pn, http2_reassembly_t *res, const 
 
     *buf_ptr = new_buf;
 
-    guint8 *p = (guint8*) *buf_ptr + *len_ptr;
+    uint8_t *p = (uint8_t*) *buf_ptr + *len_ptr;
     memcpy(p, name_ptr, name_finfo->length); p += name_finfo->length;
     *p++ = ':';
     *p++ = ' ';
@@ -387,7 +387,7 @@ static void process_http2_body_data(proto_node *pn, http2_reassembly_t *res, con
 
             if (reassembled_body) {
                 field_info *finfo = reassembled_body->finfo;
-                const guint8 *body_ptr = tvb_get_ptr(finfo->ds_tvb, finfo->start, finfo->length);
+                const uint8_t *body_ptr = tvb_get_ptr(finfo->ds_tvb, finfo->start, finfo->length);
                 if (body_ptr && finfo->length > 0) {
                     // Allocate and copy the reassembled body data
                     res->body_buf = g_malloc(finfo->length);
@@ -399,7 +399,7 @@ static void process_http2_body_data(proto_node *pn, http2_reassembly_t *res, con
     } else if (strcmp(node_key, "http2.data.data") == 0) {
         if (!res->data_buf) {
             field_info *finfo = pn->finfo;
-            const guint8 *body_ptr = tvb_get_ptr(finfo->ds_tvb, finfo->start, finfo->length);
+            const uint8_t *body_ptr = tvb_get_ptr(finfo->ds_tvb, finfo->start, finfo->length);
             if (body_ptr && finfo->length > 0) {
                 // Allocate and copy the data frame content
                 res->data_buf = g_malloc(finfo->length);
@@ -408,7 +408,7 @@ static void process_http2_body_data(proto_node *pn, http2_reassembly_t *res, con
             }
         }
     } else if (strcmp(node_key, "http2.flags") == 0) {
-        uint8_t flags = fvalue_get_uinteger(&pn->finfo->value);
+        uint8_t flags = fvalue_get_uinteger(pn->finfo->value);
         if (flags & 0x01) // HTTP2_FLAGS_END_STREAM
             res->end_stream = 1;
     }

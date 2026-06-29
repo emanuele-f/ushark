@@ -46,7 +46,7 @@ for test_dir in "$SCRIPT_DIR"/*/; do
         echo "Testing: $pcap_file"
 
         # Run the command and capture output
-        actual_output=$(eval "$cmd" 2>&1)
+        actual_output=$(eval "$cmd" 2>/dev/null)
         if [ $? -ne 0 ]; then
           echo -e "$actual_output" >&2
           exit 1
@@ -59,7 +59,7 @@ for test_dir in "$SCRIPT_DIR"/*/; do
             CREATED_OUTPUTS=$((CREATED_OUTPUTS + 1))
 
             # Verify the output is deterministic by running again
-            verify_output=$(eval "$cmd" 2>&1)
+            verify_output=$(eval "$cmd" 2>/dev/null)
             if [ "$actual_output" = "$verify_output" ]; then
                 echo -e "${GREEN}✓ PASSED (verified deterministic)${NC}"
                 PASSED_TESTS=$((PASSED_TESTS + 1))

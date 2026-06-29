@@ -1,4 +1,4 @@
-[HTTP2.REQ conv:1 stream:1]
+[HTTP2.REQ conv:3 stream:1]
 -----------------------
 GET https://oasjs.kataweb.it/adsetup_cmp.js?mapnode=responsive HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -15,7 +15,7 @@ accept-encoding: gzip, deflate, br, zstd
 accept-language: en-US,en;q=0.9
 
 
-[HTTP2.REQ conv:0 stream:1]
+[HTTP2.REQ conv:1 stream:1]
 -----------------------
 POST https://idb.iubenda.com/csdata?db=hits1 HTTP/2.0
 content-length: 50
@@ -36,7 +36,7 @@ priority: u=1, i
 
 686974732c63703d..2076616c75653d31
 
-[HTTP2.RES conv:0 stream:1]
+[HTTP2.RES conv:1 stream:1]
 -----------------------
 HTTP/2.0 204
 date: Wed, 26 Nov 2025 20:34:38 GMT
@@ -61,7 +61,7 @@ cdn-requestid: 03f033403332b1e241a64fa6ca7ce7e4
 cdn-requesttime: 0
 
 
-[HTTP2.RES conv:1 stream:1]
+[HTTP2.RES conv:3 stream:1]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8
@@ -84,7 +84,7 @@ x-amz-cf-id: HxSZnnROqIRw3PNVJucezdnFY6IjOtH_ZppRaWK0i50EP7C_AiLtSg==
 
 1f8b080000000000..9dae4b0427410a00
 
-[HTTP2.REQ conv:1 stream:3]
+[HTTP2.REQ conv:3 stream:3]
 -----------------------
 GET https://oasjs.kataweb.it/adsetup.real.js?mapnode=responsivehp&ts=1764189278309 HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -101,7 +101,7 @@ accept-encoding: gzip, deflate, br, zstd
 accept-language: en-US,en;q=0.9
 
 
-[HTTP2.REQ conv:1 stream:5]
+[HTTP2.REQ conv:3 stream:5]
 -----------------------
 GET https://oasjs.kataweb.it/adsetup.real.js?mapnode=responsive&ts=1764189278353 HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -118,7 +118,7 @@ accept-encoding: gzip, deflate, br, zstd
 accept-language: en-US,en;q=0.9
 
 
-[HTTP2.RES conv:1 stream:3]
+[HTTP2.RES conv:3 stream:3]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8
@@ -141,7 +141,7 @@ x-amz-cf-id: 3HnZ2W6tvT4m8rQm0BBd_QCqwv1Pvgd26Ek8pfhVCKWdK4beBR2pDQ==
 
 1f8b080000000000..5756cfa092f10000
 
-[HTTP2.RES conv:1 stream:5]
+[HTTP2.RES conv:3 stream:5]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8
@@ -164,7 +164,7 @@ x-amz-cf-id: 4ol_Kgj_ugXxRqTMU7HzEkuPbU1w-KojdjeeIKhaTBTOmRg55I6X3g==
 
 1f8b080000000000..c993d6208d530100
 
-[HTTP2.REQ conv:0 stream:3]
+[HTTP2.REQ conv:1 stream:3]
 -----------------------
 POST https://idb.iubenda.com/csdata?db=hits1 HTTP/2.0
 content-length: 50
@@ -185,7 +185,7 @@ priority: u=1, i
 
 686974732c63703d..2076616c75653d31
 
-[HTTP2.RES conv:0 stream:3]
+[HTTP2.RES conv:1 stream:3]
 -----------------------
 HTTP/2.0 204
 date: Wed, 26 Nov 2025 20:34:38 GMT
@@ -210,7 +210,7 @@ cdn-requestid: 6bcf057e3f3815d730e39e4282d7eeab
 cdn-requesttime: 0
 
 
-[HTTP2.REQ conv:1 stream:7]
+[HTTP2.REQ conv:3 stream:7]
 -----------------------
 GET https://oasjs.kataweb.it/adsetup_cmp.js?mapnode=responsive HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -227,7 +227,7 @@ accept-encoding: gzip, deflate, br, zstd
 accept-language: en-US,en;q=0.9
 
 
-[HTTP2.RES conv:1 stream:7]
+[HTTP2.RES conv:3 stream:7]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8
@@ -250,7 +250,7 @@ x-amz-cf-id: BiMtOH4f0WxHYq221PlcodQj35llHe-j6WkEOR8Ad7tO95OLKDllww==
 
 1f8b080000000000..b2ddc3f327410a00
 
-[HTTP2.REQ conv:1 stream:9]
+[HTTP2.REQ conv:3 stream:9]
 -----------------------
 GET https://tlh.gedidigital.it/alternative_config.js HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -268,7 +268,7 @@ accept-language: en-US,en;q=0.9
 priority: u=1
 
 
-[HTTP2.REQ conv:1 stream:11]
+[HTTP2.REQ conv:3 stream:11]
 -----------------------
 GET https://tlh.gedidigital.it/tlh.js HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -286,7 +286,7 @@ accept-language: en-US,en;q=0.9
 priority: u=1
 
 
-[HTTP2.REQ conv:0 stream:5]
+[HTTP2.REQ conv:1 stream:5]
 -----------------------
 POST https://idb.iubenda.com/csdata?db=hits1 HTTP/2.0
 content-length: 50
@@ -307,7 +307,7 @@ priority: u=1, i
 
 686974732c63703d..2076616c75653d31
 
-[HTTP2.RES conv:1 stream:9]
+[HTTP2.RES conv:3 stream:9]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8
@@ -331,7 +331,7 @@ age: 19
 
 1f8b080000000000..1a28c2dd45420000
 
-[HTTP2.RES conv:0 stream:5]
+[HTTP2.RES conv:1 stream:5]
 -----------------------
 HTTP/2.0 204
 date: Wed, 26 Nov 2025 20:34:39 GMT
@@ -356,7 +356,7 @@ cdn-requestid: 136567102f86f078663d47892a09230b
 cdn-requesttime: 0
 
 
-[HTTP2.RES conv:1 stream:11]
+[HTTP2.RES conv:3 stream:11]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8
@@ -379,7 +379,7 @@ x-amz-cf-id: _PBcPHvrEePIDe7DYkJ4nzVpg3B2yNi0QUIf2wUuiQWR05rD1gNeew==
 
 1f8b080000000000..e94bee5827410a00
 
-[HTTP2.REQ conv:1 stream:13]
+[HTTP2.REQ conv:3 stream:13]
 -----------------------
 GET https://oasjs.kataweb.it/adsetup.real.js?mapnode=responsive&ts=1764189279766 HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -396,7 +396,7 @@ accept-encoding: gzip, deflate, br, zstd
 accept-language: en-US,en;q=0.9
 
 
-[HTTP2.RES conv:1 stream:13]
+[HTTP2.RES conv:3 stream:13]
 -----------------------
 HTTP/2.0 200
 content-type: application/javascript; charset=utf-8

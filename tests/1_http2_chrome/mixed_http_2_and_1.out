@@ -1,4 +1,4 @@
-[HTTP2.REQ conv:1 stream:1]
+[HTTP2.REQ conv:3 stream:1]
 -----------------------
 GET https://c.clarity.ms/c.gif HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -16,7 +16,7 @@ accept-language: en-US,en;q=0.9
 priority: i
 
 
-[HTTP2.RES conv:1 stream:1]
+[HTTP2.RES conv:3 stream:1]
 -----------------------
 HTTP/2.0 302
 date: Wed, 26 Nov 2025 20:34:41 GMT
@@ -32,7 +32,7 @@ x-azure-ref: 20251126T203441Z-1587fb55f5ctcxwchC1ROM8e2g0000000d10000000004vum
 x-cache: CONFIG_NOCACHE
 
 
-[HTTP1 conv:0]
+[HTTP1 conv:1]
 -----------------------
 GET /eventfeed HTTP/1.1
 Host: realtimeeventfeeds.viafoura.co
@@ -48,8 +48,9 @@ Accept-Language: en-US,en;q=0.9
 Sec-WebSocket-Key: ZyJ6AnbtVl147IazgcOmmA==
 Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
 
+1
 
-[HTTP2.REQ conv:1 stream:3]
+[HTTP2.REQ conv:3 stream:3]
 -----------------------
 GET https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=D12F3AA94FBC4FB18F0D677406FF4CA9&MUID=0008ED2EB2416A6A3058FB9EB3766B03 HTTP/2.0
 sec-ch-ua-platform: "Android"
@@ -69,7 +70,7 @@ cookie: MUID=0E329D9F3987606F08978B2F3D876EE1
 priority: i
 
 
-[HTTP2.RES conv:1 stream:3]
+[HTTP2.RES conv:3 stream:3]
 -----------------------
 HTTP/2.0 200
 date: Wed, 26 Nov 2025 20:34:42 GMT
@@ -91,7 +92,7 @@ accept-ranges: bytes
 
 4749463839610100..01000002014c003b
 
-[HTTP1 conv:0]
+[HTTP1 conv:1]
 -----------------------
 HTTP/1.1 101 Switching Protocols
 upgrade: websocket
@@ -101,14 +102,15 @@ sec-websocket-extensions: permessage-deflate
 date: Wed, 26 Nov 2025 20:34:41 GMT
 server: istio-envoy
 
+1
 
-[HTTP1 conv:0]
+[HTTP1 conv:1]
 -----------------------
 ...00..w.x......U...;Y....G.w......M*...~7...%...D*.....	8.f...jTUh.......*... i..(.."{....yj.:.6@(.%Hh....M....V.$.[......V......l...9s...M.y..S......#......d..L.E.f.AZ./7..}??..y}.....D(..Z.~.hW2.Y...Hl^9.....8....U...|....]..O
-Uag......r.........d.y...$#:N..w..wh..r.Y....xP"0...]....Zi..l...e..=-....
-[HTTP1 conv:0]
+Uag......r.........d.y...$#:N..w..wh..r.Y....xP"0...]....Zi..l...e..=-.....
+[HTTP1 conv:1]
 -----------------------
-..wnu.
-[HTTP1 conv:0]
+..wnu..
+[HTTP1 conv:1]
 -----------------------
-..
+...

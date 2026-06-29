@@ -26,9 +26,8 @@
 #include <epan/exceptions.h>
 #include <epan/epan.h>
 
-#include <ui/clopts_common.h>
-#include <ui/cmdarg_err.h>
-#include <ui/exit_codes.h>
+#include <wsutil/clopts_common.h>
+#include <wsutil/cmdarg_err.h>
 #include <ui/urls.h>
 #include <wsutil/filesystem.h>
 #include <wsutil/file_util.h>
@@ -40,7 +39,7 @@
 #include <wsutil/ws_assert.h>
 #include <wsutil/strtoi.h>
 #include <cli_main.h>
-#include <ui/version_info.h>
+#include <wsutil/version_info.h>
 #include <wiretap/wtap_opttypes.h>
 
 #include "globals.h"
@@ -49,7 +48,6 @@
 #ifdef HAVE_LUA
 #include <epan/wslua/init_wslua.h>
 #endif
-#include "frame_tvbuff.h"
 #include <epan/disabled_protos.h>
 #include <epan/prefs.h>
 #include <epan/column.h>
@@ -63,18 +61,17 @@
 #include "ui/util.h"
 #include "ui/ws_ui_util.h"
 #include "ui/decode_as_utils.h"
-#include "ui/filter_files.h"
 #include "ui/cli/tshark-tap.h"
 #include "ui/cli/tap-exportobject.h"
 #include "ui/tap_export_pdu.h"
 #include "ui/dissect_opts.h"
-#include "ui/ssl_key_export.h"
 #include "ui/failure_message.h"
 #if defined(HAVE_LIBSMI)
 #include "epan/oids.h"
 #endif
 #include "epan/maxmind_db.h"
 #include <epan/epan_dissect.h>
+#include <epan/dfilter/dfilter.h>
 #include <epan/tap.h>
 #include <epan/stat_tap_ui.h>
 #include <epan/conversation_table.h>
@@ -84,7 +81,7 @@
 #include <epan/exported_pdu.h>
 #include <epan/secrets.h>
 
-#include "capture_opts.h"
+#include "ui/capture_opts.h"
 
 #include "capture/capture-pcap-util.h"
 
@@ -123,16 +120,17 @@
 #else
 #include "pcap.h"
 #endif
-#include <wiretap/wtap-int.h>
+#include <wiretap/wtap_module.h>
 #include <wiretap/pcap-encap.h>
 
+#include <epan/register.h>
 #include <epan/dissectors/packet-tls-utils.h>
 #include <epan/proto_data.h>
 #include "http2.h"
 
 static epan_t *g_epan;
-static gint proto_tls;
-static gint proto_http2;
+static int proto_tls;
+static int proto_http2;
 
 #define init_done() (g_epan != NULL)
 
@@ -141,10 +139,9 @@ struct ushark {
     capture_file cfile;
     epan_dissect_t *edt;
     wtap_rec rec;
-    Buffer buf;
     json_dumper jdumper;
     GString *json_output;
-    gint64 data_offset;
+    int64_t data_offset;
     ushark_data_callbacks_t callbacks;
     bool callback_mode;
     ushark_http2_ctx_t *http2_ctx;
@@ -155,7 +152,7 @@ struct ushark {
     } dissect;
 
     struct {
-        guint32 cum_bytes;
+        uint32_t cum_bytes;
         frame_data ref_frame;
         frame_data prev_dis_frame;
         frame_data prev_cap_frame;
@@ -169,6 +166,12 @@ struct epan_session {
 };
 
 /* ********************************************************** */
+
+static const char *
+ushark_version(void)
+{
+    return "1.0";
+}
 
 static void
 gather_ushark_compile_info(feature_list l)
@@ -189,7 +192,7 @@ gather_ushark_runtime_info(feature_list l)
 }
 
 static const nstime_t *
-ushark_get_frame_ts(struct packet_provider_data *prov, guint32 frame_num)
+ushark_get_frame_ts(struct packet_provider_data *prov, uint32_t frame_num)
 {
     // NOTE: frame_num is always 1 - from frame_ref_num (epan.c)
     //ws_message("ushark_get_frame_ts %u", frame_num);
@@ -212,13 +215,13 @@ ushark_get_frame_ts(struct packet_provider_data *prov, guint32 frame_num)
 }
 
 const char *
-ushark_provider_get_interface_name(struct packet_provider_data *prov, guint32 interface_id)
+ushark_provider_get_interface_name(struct packet_provider_data *prov, uint32_t interface_id, unsigned section_number)
 {
     return "ushark";
 }
 
 const char *
-ushark_provider_get_interface_description(struct packet_provider_data *prov, guint32 interface_id)
+ushark_provider_get_interface_description(struct packet_provider_data *prov, uint32_t interface_id, unsigned section_number)
 {
     return "ushark";
 }
@@ -228,9 +231,14 @@ ushark_epan_new()
 {
     static const struct packet_provider_funcs funcs = {
         ushark_get_frame_ts,
+        NULL, // get_start_ts
+        NULL, // get_end_ts
         ushark_provider_get_interface_name,
         ushark_provider_get_interface_description,
-        NULL,
+        NULL, // get_modified_block
+        NULL, // get_process_id
+        NULL, // get_process_name
+        NULL, // get_process_uuid
     };
 
     // NOTE: we are passing NULL as packet_provider_data because the dissector
@@ -277,32 +285,30 @@ ushark_set_pref(const char *name, const char *val)
     }
 }
 
-static gboolean
+static bool
 _compile_dfilter(const char *text, dfilter_t **dfp, const char *caller)
 {
-    gboolean ok;
-    dfilter_loc_t err_loc;
-    char *err_msg = NULL;
-    char *err_off;
+    bool ok;
+    df_error_t *df_err = NULL;
     char *expanded;
 
-    expanded = dfilter_expand(text, &err_msg);
+    expanded = dfilter_expand(text, &df_err);
     if (expanded == NULL) {
-        g_warning("%s", err_msg);
-        g_free(err_msg);
-        return FALSE;
+        g_warning("%s", df_err->msg);
+        df_error_free(&df_err);
+        return false;
     }
 
-    ok = dfilter_compile_real(expanded, dfp, &err_msg, &err_loc, caller, FALSE, FALSE);
-    if (!ok ) {
-        g_warning("%s", err_msg);
-        g_free(err_msg);
-        if (err_loc.col_start >= 0) {
-            err_off = ws_strdup_underline(NULL, err_loc.col_start, err_loc.col_len);
+    ok = dfilter_compile_full(expanded, dfp, &df_err, DF_EXPAND_MACROS|DF_OPTIMIZE, caller);
+    if (!ok) {
+        g_warning("%s", df_err->msg);
+        if (df_err->loc.col_start >= 0) {
+            char *err_off = ws_strdup_underline(NULL, df_err->loc.col_start, df_err->loc.col_len);
             g_warning("    %s", expanded);
             g_warning("    %s", err_off);
             g_free(err_off);
         }
+        df_error_free(&df_err);
     }
 
     g_free(expanded);
@@ -317,32 +323,30 @@ _compile_dfilter(const char *text, dfilter_t **dfp, const char *caller)
  * indication. Report back where reading of this frame started to
  * support subsequent random access read.
  */
-static gboolean
-ushark_read(wtap *wth, wtap_rec *rec, Buffer *buf, int *err, gchar **err_info,
-                    gint64 *data_offset) {
-    // see usbdump.c
+static bool
+ushark_read(wtap *wth, wtap_rec *rec, int *err, char **err_info,
+                    int64_t *data_offset) {
     ushark_t *sk = (ushark_t*) wth->priv;
     uint32_t len = sk->dissect.hdr->len;
 
-    /* Report the current file location */
     *data_offset = sk->data_offset;
-    //ws_message("ushark: +read %d", len);
 
-    /* Setup the per packet structure and fill it with info from this frame */
     rec->rec_type = REC_TYPE_PACKET;
+    rec->rec_type_name = "Packet";
     rec->block = wtap_block_create(WTAP_BLOCK_PACKET);
     rec->presence_flags = WTAP_HAS_TS | WTAP_HAS_CAP_LEN;
     rec->ts.secs = sk->dissect.hdr->ts.tv_sec;
     rec->ts.nsecs = sk->dissect.hdr->ts.tv_usec * 1000;
+    rec->rec_header.packet_header.pkt_encap = wth->file_encap;
     rec->rec_header.packet_header.len = len;
     rec->rec_header.packet_header.caplen = sk->dissect.hdr->caplen;
 
-    /* Copy the packet data to the buffer */
-    ws_buffer_assure_space(buf, len);
-    memcpy(ws_buffer_start_ptr(buf), sk->dissect.pkt, len);
+    ws_buffer_assure_space(&rec->data, len);
+    memcpy(ws_buffer_start_ptr(&rec->data), sk->dissect.pkt, len);
+    ws_buffer_increase_length(&rec->data, len);
     sk->data_offset += len;
 
-    return TRUE;
+    return true;
 }
 
 /*
@@ -350,11 +354,11 @@ ushark_read(wtap *wth, wtap_rec *rec, Buffer *buf, int *err, gchar **err_info,
  * Read the frame at the given offset in the file. Store the frame data
  * in a buffer and fill in the packet header info.
  */
-static gboolean
-ushark_seek(wtap *wth, gint64 seek_off, wtap_rec *rec,
-                    Buffer *buf, int *err, gchar **err_info) {
+static bool
+ushark_seek(wtap *wth, int64_t seek_off, wtap_rec *rec,
+                    int *err, char **err_info) {
     ws_error("ushark: seek-read not supported!");
-    return FALSE;
+    return false;
 }
 
 // see wtap_open_offline
@@ -367,7 +371,7 @@ ushark_wtap_open(ushark_t *sk, unsigned int type) {
         return NULL;
 
     /* initialization */
-    wth->ispipe = FALSE;
+    wth->ispipe = false;
     wth->file_encap = type;
     wth->subtype_sequential_close = NULL;
     wth->subtype_close = NULL;
@@ -375,10 +379,15 @@ ushark_wtap_open(ushark_t *sk, unsigned int type) {
     wth->pathname = g_strdup("");
     wth->priv = NULL;
     wth->wslua_data = NULL;
-    wth->shb_hdrs = g_array_new(FALSE, FALSE, sizeof(wtap_block_t));
+    wth->shb_hdrs = g_array_new(false, false, sizeof(wtap_block_t));
     shb = wtap_block_create(WTAP_BLOCK_SECTION);
     if (shb)
         g_array_append_val(wth->shb_hdrs, shb);
+
+    // necessary to prevent crashing in wtap_close
+    wth->shb_iface_to_global = g_array_new(false, false, sizeof(unsigned));
+    unsigned iface_base = 0;
+    g_array_append_val(wth->shb_iface_to_global, iface_base);
 
     wth->priv = sk;
     wth->subtype_read = ushark_read;
@@ -396,27 +405,14 @@ ushark_init()
     if (init_done())
         return;
 
-    static const struct report_message_routines ushark_report_routines = {
-        failure_message,
-        failure_message,
-        open_failure_message,
-        read_failure_message,
-        write_failure_message,
-        cfile_open_failure_message,
-        cfile_dump_open_failure_message,
-        cfile_read_failure_message,
-        cfile_write_failure_message,
-        cfile_close_failure_message
-    };
-
     /* Initialize log handler early so we can have proper logging during startup. */
-    ws_log_init("ushark", vcmdarg_err);
+    ws_log_init(vcmdarg_err, "UShark");
 
     /* Initialize the version information. */
-    ws_init_version_info("UShark",
+    ws_init_version_info("UShark", NULL, ushark_version,
                     gather_ushark_compile_info, gather_ushark_runtime_info);
 
-    init_report_message("UShark", &ushark_report_routines);
+    init_report_failure_message("UShark");
 
     timestamp_set_type(TS_RELATIVE);
     timestamp_set_precision(TS_PREC_AUTO);
@@ -427,13 +423,31 @@ ushark_init()
      * dissection-time handlers for file-type-dependent blocks can
      * register using the file type/subtype value for the file type.
      */
-    wtap_init(TRUE);
+    wtap_init(true, NULL, NULL, 0);
 
     /* Register all dissectors; we must do this before checking for the
      "-G" flag, as the "-G" flag dumps information registered by the
      dissectors, and we must do it before we read the preferences, in
      case any dissectors register preferences. */
-    ws_assert(epan_init(NULL, NULL, TRUE));
+    static const char* col_fmt[] = {
+        "No.",          "%m",
+        "Time",         "%t",
+        "Delta",        "%Gt",
+        "Source",       "%s",
+        "Destination",  "%d",
+        "Protocol",     "%p",
+        "Length",       "%L",
+        "Info",         "%i"
+    };
+    static epan_app_data_t app_data = {
+        .env_var_prefix = "USHARK",
+        .col_fmt = col_fmt,
+        .num_cols = 8,
+        .register_func = register_all_protocols,
+        .handoff_func = register_all_protocol_handoffs,
+    };
+
+    ws_assert(epan_init(NULL, NULL, true, &app_data));
 
     /* Create new epan session for dissection.
      NOTE: due to the internal call to init_dissection, multiple epan
@@ -463,7 +477,6 @@ ushark_cleanup()
     epan_cleanup();
     g_epan = NULL;
 
-    free_filter_lists();
     wtap_cleanup();
 }
 
@@ -482,19 +495,18 @@ ushark_new(int pcap_encap, const char *dfilter)
     setup_enabled_and_disabled_protocols();
 
     /* Build the column format array */
-    build_column_format_array(&cf->cinfo, 8 /* num_cols */, TRUE);
+    build_column_format_array(&cf->cinfo, 8 /* num_cols */, true);
 
     /* Init epan dissector */
     cf->epan = g_epan;
     sk->edt = epan_dissect_new(cf->epan,
-                    TRUE /* protocol tree - required for JSON dump */,
-                    TRUE /* protocol tree visible - required for JSON dump */);
+                    true /* protocol tree - required for JSON dump */,
+                    true /* protocol tree visible - required for JSON dump */);
 
     cf->provider.wth = ushark_wtap_open(sk, wtap_pcap_encap_to_wtap_encap(pcap_encap));
 
     /* Init packet buffers */
-    wtap_rec_init(&sk->rec);
-    ws_buffer_init(&sk->buf, 1514);
+    wtap_rec_init(&sk->rec, 1514);
 
     if(dfilter && *dfilter) {
         if(!compile_dfilter(dfilter, &cf->dfcode))
@@ -513,12 +525,11 @@ void
 ushark_destroy(ushark_t *sk)
 {
     json_dumper_finish(&sk->jdumper);
-    g_string_free(sk->json_output, TRUE);
+    g_string_free(sk->json_output, true);
     output_fields_free(sk->output_fields);
 
     epan_dissect_free(sk->edt);
     wtap_rec_cleanup(&sk->rec);
-    ws_buffer_free(&sk->buf);
 
     col_cleanup(&sk->cfile.cinfo);
     if(sk->cfile.dfcode)
@@ -532,12 +543,12 @@ ushark_destroy(ushark_t *sk)
 }
 
 // from tshark
-static gboolean
-process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, gint64 offset,
-                wtap_rec *rec, Buffer *buf, guint tap_flags)
+static bool
+process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, int64_t offset,
+                wtap_rec *rec, uint32_t tap_flags)
 {
     frame_data      fdata;
-    gboolean        passed;
+    bool            passed;
 
     /* Count this packet. */
     cf->count++;
@@ -545,7 +556,7 @@ process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, 
     /* If we're not running a display filter and we're not printing any
      packet information, we don't need to do a dissection. This means
      that all packets can be marked as 'passed'. */
-    passed = TRUE;
+    passed = true;
 
     frame_data_init(&fdata, cf->count, rec, offset, sk->fdata.cum_bytes);
 
@@ -572,7 +583,6 @@ process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, 
         }
 
         epan_dissect_run_with_taps(edt, cf->cd_t, rec,
-                        frame_tvbuff_new_buffer(&cf->provider, &fdata, buf),
                         &fdata, &cf->cinfo);
 
         /* Run the filter if we have it. */
@@ -600,8 +610,8 @@ process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, 
                     SslRecordInfo *record = proto_data->records;
 
                     while (record) {
-                        if ((record->type == SSL_ID_APP_DATA) && (record->data_len > 0))
-                            sk->callbacks.on_http1_data(conv->conv_index, record->plain_data, record->data_len);
+                        if ((record->type == SSL_ID_APP_DATA) && (record->plain_data_len > 0))
+                            sk->callbacks.on_http1_data(conv->conv_index, record->plain_data, record->plain_data_len);
 
                         record = record->next;
                     }
@@ -613,8 +623,8 @@ process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, 
             g_string_truncate(sk->json_output, 0);
 
             // print_packet(cf, edt);
-            write_json_proto_tree(sk->output_fields, TRUE /* print_dissections_expanded */,
-                        FALSE /* print_hex */, NULL /* protocolfilter */, PF_NONE /* protocolfilter_flags */,
+            write_json_proto_tree(sk->output_fields, print_dissections_expanded,
+                        false /* print_hex */,
                         edt, &cf->cinfo, proto_node_group_children_by_json_key /* --no-duplicate-keys */, &sk->jdumper);
         }
 
@@ -638,8 +648,8 @@ ushark_dissect(ushark_t *sk, const u_char *pkt, const struct pcap_pkthdr *hdr)
 {
     // see capture_input_new_packets
     int err;
-    gchar *err_info;
-    gint64 data_offset;
+    char *err_info;
+    int64_t data_offset;
     capture_file *cf = &sk->cfile;
     epan_dissect_t *edt = sk->edt;
 
@@ -650,10 +660,10 @@ ushark_dissect(ushark_t *sk, const u_char *pkt, const struct pcap_pkthdr *hdr)
     sk->dissect.pkt = pkt;
     sk->dissect.hdr = hdr;
 
-    gboolean ret = wtap_read(cf->provider.wth, &sk->rec, &sk->buf, &err, &err_info, &data_offset);
+    bool ret = wtap_read(cf->provider.wth, &sk->rec, &err, &err_info, &data_offset);
     ws_assert(ret);
 
-    gboolean success = process_packet_single_pass(sk, cf, edt, data_offset, &sk->rec, &sk->buf, TL_REQUIRES_NOTHING);
+    bool success = process_packet_single_pass(sk, cf, edt, data_offset, &sk->rec, TL_REQUIRES_NOTHING);
     if (success && !sk->callback_mode)
       return sk->json_output->str;
     else
