@@ -328,6 +328,7 @@ ushark_read(wtap *wth, wtap_rec *rec, int *err, char **err_info,
                     int64_t *data_offset) {
     ushark_t *sk = (ushark_t*) wth->priv;
     uint32_t len = sk->dissect.hdr->len;
+    uint32_t caplen = sk->dissect.hdr->caplen;
 
     *data_offset = sk->data_offset;
 
@@ -339,12 +340,12 @@ ushark_read(wtap *wth, wtap_rec *rec, int *err, char **err_info,
     rec->ts.nsecs = sk->dissect.hdr->ts.tv_usec * 1000;
     rec->rec_header.packet_header.pkt_encap = wth->file_encap;
     rec->rec_header.packet_header.len = len;
-    rec->rec_header.packet_header.caplen = sk->dissect.hdr->caplen;
+    rec->rec_header.packet_header.caplen = caplen;
 
-    ws_buffer_assure_space(&rec->data, len);
-    memcpy(ws_buffer_start_ptr(&rec->data), sk->dissect.pkt, len);
-    ws_buffer_increase_length(&rec->data, len);
-    sk->data_offset += len;
+    ws_buffer_assure_space(&rec->data, caplen);
+    memcpy(ws_buffer_start_ptr(&rec->data), sk->dissect.pkt, caplen);
+    ws_buffer_increase_length(&rec->data, caplen);
+    sk->data_offset += caplen;
 
     return true;
 }
