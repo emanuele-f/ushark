@@ -611,8 +611,10 @@ process_packet_single_pass(ushark_t *sk, capture_file *cf, epan_dissect_t *edt, 
                     SslRecordInfo *record = proto_data->records;
 
                     while (record) {
-                        if ((record->type == SSL_ID_APP_DATA) && (record->plain_data_len > 0))
-                            sk->callbacks.on_http1_data(conv->conv_index, record->plain_data, record->plain_data_len);
+                        // NOTE: use content_len, not plain_data_len: with TLS 1.3, plain_data also contains
+                        // the inner content type byte and the padding (RFC 8446, Section 5.2)
+                        if ((record->type == SSL_ID_APP_DATA) && (record->content_len > 0))
+                            sk->callbacks.on_http1_data(conv->conv_index, record->plain_data, record->content_len);
 
                         record = record->next;
                     }
