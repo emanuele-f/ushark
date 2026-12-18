@@ -48,7 +48,6 @@ Accept-Language: en-US,en;q=0.9
 Sec-WebSocket-Key: ZyJ6AnbtVl147IazgcOmmA==
 Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
 
-1
 
 [HTTP2.REQ conv:3 stream:3]
 -----------------------
@@ -102,15 +101,14 @@ sec-websocket-extensions: permessage-deflate
 date: Wed, 26 Nov 2025 20:34:41 GMT
 server: istio-envoy
 
-1
 
 [HTTP1 conv:1]
 -----------------------
 ...00..w.x......U...;Y....G.w......M*...~7...%...D*.....	8.f...jTUh.......*... i..(.."{....yj.:.6@(.%Hh....M....V.$.[......V......l...9s...M.y..S......#......d..L.E.f.AZ./7..}??..y}.....D(..Z.~.hW2.Y...Hl^9.....8....U...|....]..O
-Uag......r.........d.y...$#:N..w..wh..r.Y....xP"0...]....Zi..l...e..=-.....
+Uag......r.........d.y...$#:N..w..wh..r.Y....xP"0...]....Zi..l...e..=-....
 [HTTP1 conv:1]
 -----------------------
-..wnu..
+..wnu.
 [HTTP1 conv:1]
 -----------------------
-...
+..
