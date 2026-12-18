@@ -41,7 +41,7 @@ static void print_data(const unsigned char *plain_data, size_t data_len) {
                 if (body_len <= 16) {
                     // message is 16 bytes or less - show entire message
                     bytes_to_hex(body_start, body_len, body_out);
-                    body_out += body_len;
+                    body_out += body_len * 2;
                 } else {
                     // show first and last 8 bytes (16 hex)
                     bytes_to_hex(body_start, 8, body_out);

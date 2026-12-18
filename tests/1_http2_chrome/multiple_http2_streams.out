@@ -577,7 +577,7 @@ p3p: CP="NOI DSP COR LAW CUR ADMo DEVo TAIo PSAo PSDo IVAo IVDo HISo OTPo OUR SA
 cache-control: no-store, no-cache, private
 strict-transport-security: max-age=16070400; includeSubDomains
 
-2
+20
 
 [HTTP2.REQ conv:1 stream:29]
 -----------------------
@@ -677,7 +677,7 @@ p3p: CP="NOI DSP COR LAW CUR ADMo DEVo TAIo PSAo PSDo IVAo IVDo HISo OTPo OUR SA
 cache-control: no-store, no-cache, private
 strict-transport-security: max-age=16070400; includeSubDomains
 
-2
+20
 
 [HTTP2.REQ conv:1 stream:33]
 -----------------------
